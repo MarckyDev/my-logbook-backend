@@ -1,11 +1,11 @@
 import imaplib
 import email
-from dotenv import load_dotenv, find_dotenv
+from dotenv import load_dotenv
 import os
 import re
 from email.header import decode_header
 
-load_dotenv(find_dotenv())
+load_dotenv()
 
 def fetch_email():
     imap = None
