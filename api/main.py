@@ -7,14 +7,17 @@ from .libs.weather_libs.weather import get_weather
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-import dotenv
-dotenv.load_dotenv()
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 app = FastAPI()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[ dotenv.getenv("DOMAIN_URL"),
+    allow_origins=[ os.getenv("DOMAIN_URL"),
                    "http://localhost:3000", 
                    ],
     allow_credentials=True,

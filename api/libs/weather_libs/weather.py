@@ -1,9 +1,9 @@
 import requests
 import dotenv
-
+import os
 dotenv.load_dotenv()
 
-api_key = dotenv.get_key(dotenv.find_dotenv(), "WEATHER_API_KEY")
+api_key = os.getenv("WEATHER_API_KEY")
 
 
 url = f"https://api.openweathermap.org/data/2.5/weather?q=Japan&appid={api_key}"

@@ -10,12 +10,18 @@ load_dotenv(find_dotenv())
 def fetch_email():
     imap = None
     try:
+        email_user = os.getenv("EMAIL_USER")
+        password = os.getenv("PASSWORD")
+        
+        if not email_user or not password:
+            raise ValueError("EMAIL_USER and PASSWORD must be set in .env file")
+        
         imap = imaplib.IMAP4_SSL(
             host="imap.gmail.com",
             port=993,
             timeout=10
         )
-        imap.login(user=os.getenv("EMAIL_USER"), password=os.getenv("PASSWORD"))
+        imap.login(user=email_user, password=password)
         imap.select("inbox")
         status, messages = imap.search(None, "UNSEEN")
         if status != "OK" or not messages[0]:
